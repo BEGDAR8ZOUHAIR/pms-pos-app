@@ -57,7 +57,7 @@ export function CartScreen(_props: Props) {
         contentContainerStyle={styles.list}
       />
 
-      <View style={[styles.summary, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <View style={[styles.summary, { backgroundColor: colors.surface, borderColor: colors.border , borderTopLeftRadius: 16, borderTopRightRadius: 16  }]}>
         <SummaryRow label="Sous-total" value={subtotal} color={colors.text} subColor={colors.subtext} />
         <SummaryRow
           label={`TVA (${(TAX_RATE * 100).toFixed(0)} %)`}
