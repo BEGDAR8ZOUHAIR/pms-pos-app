@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Product } from '@/types';
 import { useTheme } from '@/theme/ThemeContext';
 
@@ -32,7 +33,7 @@ function ProductCardBase({ product, onAdd }: Props) {
           { backgroundColor: colors.primary, opacity: pressed ? 0.8 : 1 },
         ]}
       >
-        <Text style={styles.addButtonText}>+</Text>
+        <Ionicons name="add" size={22} color="#fff" />
       </Pressable>
     </View>
   );
@@ -57,34 +58,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#E5E7EB',
   },
-  info: {
-    flex: 1,
-    gap: 2,
-  },
-  title: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  category: {
-    fontSize: 12,
-    textTransform: 'capitalize',
-  },
-  price: {
-    fontSize: 15,
-    fontWeight: '700',
-    marginTop: 2,
-  },
+  info: { flex: 1, gap: 2 },
+  title: { fontSize: 15, fontWeight: '600' },
+  category: { fontSize: 12, textTransform: 'capitalize' },
+  price: { fontSize: 15, fontWeight: '700', marginTop: 2 },
   addButton: {
     width: 36,
     height: 36,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  addButtonText: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: '600',
-    lineHeight: 22,
   },
 });

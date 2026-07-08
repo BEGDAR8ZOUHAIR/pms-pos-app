@@ -33,7 +33,7 @@ export function RootNavigator() {
           headerStyle: { backgroundColor: colors.surface },
         }}
       >
-        <Stack.Screen name="ProductList" component={ProductListScreen} options={{ title: 'PMS POS' }} />
+        <Stack.Screen name="ProductList" component={ProductListScreen} options={{ title: 'Produits' }} />
         <Stack.Screen
           name="Cart"
           component={CartScreen}

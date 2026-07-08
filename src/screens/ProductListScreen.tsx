@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { fetchProducts } from '@/api/products';
 import { Product, RootStackParamList } from '@/types';
@@ -26,7 +27,7 @@ export function ProductListScreen({ navigation }: Props) {
     navigation.setOptions({
       headerRight: () => (
         <Pressable onPress={() => navigation.navigate('Cart')} style={styles.headerCart} hitSlop={8}>
-          <Text style={styles.headerCartIcon}>🛒</Text>
+          <Ionicons name="cart-outline" size={24} color={colors.text} />
           {itemCount > 0 && (
             <View style={[styles.headerBadge, { backgroundColor: colors.primary }]}>
               <Text style={styles.headerBadgeText}>{itemCount}</Text>
@@ -35,7 +36,7 @@ export function ProductListScreen({ navigation }: Props) {
         </Pressable>
       ),
     });
-  }, [navigation, itemCount, colors.primary]);
+  }, [navigation, itemCount, colors.text, colors.primary]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -69,7 +70,7 @@ export function ProductListScreen({ navigation }: Props) {
       <View style={styles.headerRow}>
         <SearchBar value={query} onChangeText={setQuery} />
         <Pressable onPress={toggleTheme} style={styles.themeBtn} hitSlop={8}>
-          <Text style={styles.themeIcon}>{isDark ? '💪' : '😎'}</Text>
+          <Ionicons name={isDark ? 'sunny' : 'moon'} size={24} color={colors.text} />
         </Pressable>
       </View>
 
@@ -92,6 +93,7 @@ export function ProductListScreen({ navigation }: Props) {
         style={[styles.cartBtn, { backgroundColor: colors.primary }]}
         onPress={() => navigation.navigate('Cart')}
       >
+        <Ionicons name="cart" size={20} color="#fff" />
         <Text style={styles.cartBtnText}>Voir le panier</Text>
         {itemCount > 0 && (
           <View style={styles.badge}>
@@ -107,11 +109,9 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   headerRow: { flexDirection: 'row', alignItems: 'center' },
   themeBtn: { paddingHorizontal: 16, paddingTop: 4 },
-  themeIcon: { fontSize: 24 },
   list: { paddingBottom: 100, paddingTop: 4 },
   empty: { textAlign: 'center', marginTop: 48, fontSize: 14 },
   headerCart: { position: 'relative', paddingHorizontal: 8 },
-  headerCartIcon: { fontSize: 22 },
   headerBadge: {
     position: 'absolute',
     top: -4,
