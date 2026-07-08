@@ -5,14 +5,14 @@ import { useTheme } from '@/theme/ThemeContext';
 
 interface Props {
   item: CartItem;
-  onIncrement: (productId: number) => void;
-  onDecrement: (productId: number) => void;
-  onRemove: (productId: number) => void;
+  onIncrement: (id: number) => void;
+  onDecrement: (id: number) => void;
+  onRemove: (id: number) => void;
 }
 
 function CartItemRowBase({ item, onIncrement, onDecrement, onRemove }: Props) {
   const { colors } = useTheme();
-  const lineTotal = item.product.price * item.quantity;
+  const total = item.product.price * item.quantity;
 
   return (
     <View style={[styles.row, { borderColor: colors.border }]}>
@@ -21,36 +21,37 @@ function CartItemRowBase({ item, onIncrement, onDecrement, onRemove }: Props) {
           {item.product.title}
         </Text>
         <Text style={[styles.unitPrice, { color: colors.subtext }]}>
-          {item.product.price.toFixed(2)} € / unité
+          {item.product.price.toFixed(2)} €
         </Text>
       </View>
 
-      <View style={styles.quantityControls}>
+      <View style={styles.controls}>
         <Pressable
           onPress={() => onDecrement(item.product.id)}
           style={[styles.stepButton, { borderColor: colors.border }]}
-          accessibilityLabel={`Diminuer la quantité de ${item.product.title}`}
-          hitSlop={8}
+          hitSlop={6}
         >
           <Text style={[styles.stepText, { color: colors.text }]}>−</Text>
         </Pressable>
-        <Text style={[styles.quantity, { color: colors.text }]}>{item.quantity}</Text>
+        <Text style={[styles.quantity, { color: colors.text }]}>
+          {item.quantity}
+        </Text>
         <Pressable
           onPress={() => onIncrement(item.product.id)}
           style={[styles.stepButton, { borderColor: colors.border }]}
-          accessibilityLabel={`Augmenter la quantité de ${item.product.title}`}
-          hitSlop={8}
+          hitSlop={6}
         >
           <Text style={[styles.stepText, { color: colors.text }]}>+</Text>
         </Pressable>
       </View>
 
-      <Text style={[styles.lineTotal, { color: colors.text }]}>{lineTotal.toFixed(2)} €</Text>
+      <Text style={[styles.total, { color: colors.text }]}>
+        {total.toFixed(2)} €
+      </Text>
 
       <Pressable
         onPress={() => onRemove(item.product.id)}
         style={styles.deleteButton}
-        accessibilityLabel={`Supprimer ${item.product.title} du panier`}
         hitSlop={8}
       >
         <Text style={[styles.deleteText, { color: colors.danger }]}>✕</Text>
@@ -65,55 +66,35 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     paddingHorizontal: 16,
     borderBottomWidth: StyleSheet.hairlineWidth,
     gap: 10,
   },
-  left: {
-    flex: 1.4,
-  },
-  name: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  unitPrice: {
-    fontSize: 11,
-    marginTop: 2,
-  },
-  quantityControls: {
+  left: { flex: 1 },
+  name: { fontSize: 14, fontWeight: '600' },
+  unitPrice: { fontSize: 12, marginTop: 2 },
+  controls: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   stepButton: {
-    width: 26,
-    height: 26,
-    borderRadius: 6,
-    borderWidth: StyleSheet.hairlineWidth,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepText: {
-    fontSize: 16,
-    lineHeight: 18,
-  },
+  stepText: { fontSize: 16, lineHeight: 18 },
   quantity: {
-    minWidth: 18,
+    minWidth: 20,
     textAlign: 'center',
     fontSize: 14,
     fontWeight: '600',
   },
-  lineTotal: {
-    width: 64,
-    textAlign: 'right',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  deleteButton: {
-    paddingHorizontal: 4,
-  },
-  deleteText: {
-    fontSize: 16,
-  },
+  total: { width: 64, textAlign: 'right', fontSize: 14, fontWeight: '700' },
+  deleteButton: { paddingHorizontal: 4 },
+  deleteText: { fontSize: 14, fontWeight: '600' },
 });

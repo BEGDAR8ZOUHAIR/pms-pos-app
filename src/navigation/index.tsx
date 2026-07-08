@@ -11,7 +11,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 export function RootNavigator() {
   const { isDark, colors } = useTheme();
 
-  const navigationTheme = {
+  const theme = {
     ...(isDark ? DarkTheme : DefaultTheme),
     colors: {
       ...(isDark ? DarkTheme.colors : DefaultTheme.colors),
@@ -24,14 +24,21 @@ export function RootNavigator() {
   };
 
   return (
-    <NavigationContainer theme={navigationTheme}>
-      <Stack.Navigator screenOptions={{ headerShadowVisible: false }}>
+    <NavigationContainer theme={theme}>
+      <Stack.Navigator
+        screenOptions={{
+          headerShadowVisible: false,
+          headerTitleStyle: { fontWeight: '700', fontSize: 18 },
+          headerTintColor: colors.text,
+          headerStyle: { backgroundColor: colors.surface },
+        }}
+      >
+        <Stack.Screen name="ProductList" component={ProductListScreen} options={{ title: 'PMS POS' }} />
         <Stack.Screen
-          name="ProductList"
-          component={ProductListScreen}
-          options={{ title: 'Produits' }}
+          name="Cart"
+          component={CartScreen}
+          options={{ title: 'Panier' }}
         />
-        <Stack.Screen name="Cart" component={CartScreen} options={{ title: 'Panier' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

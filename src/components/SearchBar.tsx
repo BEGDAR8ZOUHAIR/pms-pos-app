@@ -14,13 +14,9 @@ export const SearchBar = React.memo(function SearchBar({
   placeholder = 'Rechercher un produit...',
 }: Props) {
   const { colors } = useTheme();
+
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.surface, borderColor: colors.border },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -31,7 +27,6 @@ export const SearchBar = React.memo(function SearchBar({
         autoCapitalize="none"
         clearButtonMode="while-editing"
         returnKeyType="search"
-        accessibilityLabel="Champ de recherche de produits"
       />
     </View>
   );
@@ -39,15 +34,13 @@ export const SearchBar = React.memo(function SearchBar({
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 10,
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: 12,
     marginHorizontal: 16,
     marginTop: 12,
     marginBottom: 8,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
   },
-  input: {
-    height: 42,
-    fontSize: 15,
-  },
+  input: { height: 44, fontSize: 15 },
 });

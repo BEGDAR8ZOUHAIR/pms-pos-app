@@ -13,12 +13,14 @@ function ProductCardBase({ product, onAdd }: Props) {
 
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <Image source={{ uri: product.thumbnail }} style={styles.image} resizeMode="cover" />
+      <Image source={{ uri: product.thumbnail }} style={styles.image} />
       <View style={styles.info}>
         <Text style={[styles.title, { color: colors.text }]} numberOfLines={2}>
           {product.title}
         </Text>
-        <Text style={[styles.category, { color: colors.subtext }]}>{product.category}</Text>
+        <Text style={[styles.category, { color: colors.subtext }]}>
+          {product.category}
+        </Text>
         <Text style={[styles.price, { color: colors.primary }]}>
           {product.price.toFixed(2)} €
         </Text>
@@ -27,40 +29,32 @@ function ProductCardBase({ product, onAdd }: Props) {
         onPress={() => onAdd(product)}
         style={({ pressed }) => [
           styles.addButton,
-          { backgroundColor: colors.primary, opacity: pressed ? 0.7 : 1 },
+          { backgroundColor: colors.primary, opacity: pressed ? 0.8 : 1 },
         ]}
-        accessibilityRole="button"
-        accessibilityLabel={`Ajouter ${product.title} au panier`}
-        hitSlop={8}
       >
-        <Text style={styles.addButtonText}>Ajouter</Text>
+        <Text style={styles.addButtonText}>+</Text>
       </Pressable>
     </View>
   );
 }
 
-// Memoized: the product list can contain 100+ rows, so we avoid
-// re-rendering every card when unrelated state (e.g. search text) changes
-// something that doesn't affect this specific product.
-export const ProductCard = React.memo(ProductCardBase, (prev, next) => {
-  return prev.product.id === next.product.id && prev.onAdd === next.onAdd;
-});
+export const ProductCard = React.memo(ProductCardBase);
 
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 12,
     marginHorizontal: 16,
-    marginVertical: 6,
-    padding: 10,
+    marginVertical: 5,
+    padding: 12,
+    borderRadius: 14,
+    borderWidth: 1,
     gap: 12,
   },
   image: {
     width: 56,
     height: 56,
-    borderRadius: 8,
+    borderRadius: 10,
     backgroundColor: '#E5E7EB',
   },
   info: {
@@ -68,7 +62,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   title: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '600',
   },
   category: {
@@ -76,18 +70,21 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   price: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '700',
     marginTop: 2,
   },
   addButton: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 8,
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   addButtonText: {
     color: '#FFFFFF',
+    fontSize: 20,
     fontWeight: '600',
-    fontSize: 13,
+    lineHeight: 22,
   },
 });
